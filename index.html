@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate Desk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Translate Desk</div>
+          <div class="brand-sub">Side-by-side translation editor</div>
+        </div>
+        <div class="controls">
+          <label class="control">
+            <span>API key</span>
+            <div class="api-row">
+              <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+              <a class="btn small" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">Get key</a>
+            </div>
+          </label>
+          <label class="control">
+            <span>Target language</span>
+            <select id="targetLang">
+              <option value="Japanese" selected>Japanese</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="filebar">
+        <label class="filepick">
+          <span>Source file</span>
+          <input id="sourceFile" type="file" accept=".txt,.md,.csv,.tsv,.json,.srt,.docx" />
+          <select id="sourceEncoding">
+            <option value="auto" selected>Auto</option>
+            <option value="utf-8">UTF-8</option>
+            <option value="shift_jis">Shift_JIS</option>
+            <option value="euc-jp">EUC-JP</option>
+          </select>
+        </label>
+        <label class="filepick">
+          <span>Reference file</span>
+          <input id="refFile" type="file" accept=".txt,.md,.csv,.tsv,.json,.srt,.docx" multiple />
+          <select id="refEncoding">
+            <option value="auto" selected>Auto</option>
+            <option value="utf-8">UTF-8</option>
+            <option value="shift_jis">Shift_JIS</option>
+            <option value="euc-jp">EUC-JP</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button id="loadBtn" class="btn">Load</button>
+          <button id="translateBtn" class="btn primary">Translate</button>
+          <button id="cancelBtn" class="btn">Cancel</button>
+          <button id="downloadBtn" class="btn">Download</button>
+        </div>
+      </section>
+
+      <section class="status">
+        <div id="statusText">Ready.</div>
+        <div class="status-right">
+          <label class="toggle">
+            <input id="overwriteToggle" type="checkbox" checked />
+            <span>Overwrite existing translations</span>
+          </label>
+          <label class="toggle">
+            <input id="autoTargetToggle" type="checkbox" checked />
+            <span>Auto switch EN/JA by source</span>
+          </label>
+          <label class="toggle">
+            <input id="skipEmptyToggle" type="checkbox" checked />
+            <span>Skip empty lines</span>
+          </label>
+        </div>
+      </section>
+
+      <main class="panel">
+        <div class="column">
+          <div class="column-title">Source</div>
+          <div id="sourceList" class="list"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="column">
+          <div class="column-title">Translation</div>
+          <div id="translationList" class="list"></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jschardet@3.0.0/dist/jschardet.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
